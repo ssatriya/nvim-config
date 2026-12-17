@@ -99,7 +99,7 @@ do
   vim.g.maplocalleader = ' '
 
   -- Set to true if you have a Nerd Font installed and selected in the terminal
-  vim.g.have_nerd_font = false
+  vim.g.have_nerd_font = true
 
   -- [[ Setting options ]]
   --  See `:help vim.o`
@@ -435,6 +435,16 @@ do
   -- Like many other themes, this one has different styles, and you could load
   -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
   vim.cmd.colorscheme 'tokyonight'
+
+  vim.pack.add { gh 'navarasu/onedark.nvim' }
+  require('onedark').setup { style = 'dark' }
+  require('onedark').load()
+  
+  vim.pack.add {gh 'rebelot/kanagawa.nvim'}
+  require('kanagawa').setup {
+    background = { dark = 'wave', light = 'lotus' }
+  }
+  vim.cmd.colorscheme 'kanagawa'
 
   -- Highlight todo, notes, etc in comments
   vim.pack.add { gh 'folke/todo-comments.nvim' }
